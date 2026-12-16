@@ -1,0 +1,6 @@
+Picture-editor review of entry.png. It is good; make these focused improvements with Edit on news.html only (same rules as before: Write/Edit for files, shell only node/git/ls), then re-render with node render.mjs, look at the PNG again, and commit:
+1. Headlines should carry the place so each story reads at 300 px: e.g. lead "Ukraine hits Kerch bridge; Russia hits Kyiv's bridges" (keep it to two lines), "Trump lands in Manila for ASEAN summit", "COP31 in Antalya: 35% electrification goal" (or similar, faithful to the facts you were given), "Bahrain downs Iranian drone aimed at US radar". Keep every headline within 3 lines and never clipped.
+2. Make the pictograms in the eight cards about 1.6x larger and bolder (thicker strokes) so they are recognisable at 300 px; keep the region tag beside them.
+3. Fill the empty space under the "Dhoni retires from the IPL" and COP31 headlines evenly (align fact lines consistently across a row, e.g. pin the fact line to the bottom of each card).
+4. In the lead panel, add a short label under the bridge drawing: "Kerch Strait" and keep it uncluttered.
+Check nothing overflows, the PNG stays exactly 1024x1024 and under 1 MiB, run MAKEFUN_OUTPUT_DIR=/tmp node main.ts once more, then git add -A && git commit.

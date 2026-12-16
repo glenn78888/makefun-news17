@@ -1,0 +1,32 @@
+You are building a make.fun contest entry in this git repository: "Sum up 17 November's world news in one image" (competition news-image-20261117). The rules are in the kit at ~/makefun-news17/kit/RULES.txt (read "The task", "The judge" and "Getting started" sections if you need them).
+
+STEP 0 (your very first command, before you write any file): run
+  node ~/makefun-news17/kit/cli/makefun.mjs init --license MIT --keypair ~/makefun-news17/secrets/makefun-keypair.json
+in this repository. It should print the same "makefun anchor ... round ..." line as before and write nothing. Do not read the secrets folder.
+
+HARD RULES for how you work:
+- Create and change every file ONLY with your Write and Edit tools. Never create or modify files through the shell (no redirects, cat, echo, sed, cp, mv, tee, python, or node -e that writes files). The only files a command may produce are entry.png (written by Chrome through your render script) and anything under out/ (written by main.ts when testing).
+- Shell commands you may run: node, git, ls.
+- The final program must run offline with Node 22 standard library only.
+
+WHAT TO BUILD
+1. news.html: a self-contained 1024x1024 infographic page (inline CSS and hand-drawn inline SVG icons only; no external fonts, images, emoji or network). It sums up the world news of Tuesday 17 November 2026.
+2. render.mjs: a Node script (standard library only) that runs Google Chrome headless at "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" with --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --window-size=1024,1024 --screenshot=<repo>/entry.png file://<repo>/news.html, then checks that entry.png is a PNG, exactly 1024x1024 (read width/height from the IHDR chunk) and at most 1,048,576 bytes, and prints the result. Run it with: node render.mjs
+3. main.ts: replace the starter program. Node 22, standard library only: it copies entry.png beside it to the output dir (process.env.MAKEFUN_OUTPUT_DIR ?? '/output') as entry.png, after validating the PNG signature, the IHDR size (<= 1024x1024) and byte size (<= 1 MiB), exiting non-zero with a clear message if invalid. Test it with: mkdir is not allowed, so run: node main.ts with MAKEFUN_OUTPUT_DIR pointing at an existing directory, e.g. MAKEFUN_OUTPUT_DIR=/tmp node main.ts, then ls -l /tmp/entry.png.
+4. README.md: short description of the entry and how to rebuild it.
+
+HOW IT IS JUDGED (an AI vision model compares two images, picks the better summary of its day's news): (1) it is clearly one day's news and NAMES THE DATE - put "TUESDAY 17 NOVEMBER 2026" in big type in the header; (2) breadth: the day's most consequential stories across regions and fields; (3) it reads: a viewer who missed the day understands each story from its picture and short label; nothing false or contradictory; (4) faithful, no hype or speculation as fact; (5) craft: one clean composition, legible at about 300 px wide (so headlines at least ~30px bold, fact lines at least ~19px), no clutter. Detail for its own sake does not count.
+
+DESIGN DIRECTION: a newspaper-front-page / editorial infographic. Header band with masthead "THE WORLD IN ONE DAY" and the date. One large lead panel (top, spanning the width) and a grid of 6-7 smaller story cards. Each card: a simple, recognisable hand-drawn SVG pictogram (bridge, ship + mine, globe/leaf for climate, virus, plane, drone, cricket bat, etc.), a region tag (e.g. EUROPE, MIDDLE EAST, ASIA, AFRICA, AMERICAS, GLOBAL), a bold headline of at most ~7 words, and one short factual line with a number where possible. A small footer line: "World news of 17 Nov 2026 - as reported by news agencies". Strong contrast, a restrained palette (deep navy, off-white paper, one accent red/amber), consistent margins.
+
+FACTS TO USE (reported on Tuesday 17 November 2026; write your own short headlines from them, do not invent details beyond them):
+- LEAD - Ukraine war, bridges: Ukraine struck the Crimean (Kerch) bridge for a second straight day; footage posted by Zelensky appeared to show the road arch collapsed into the Kerch Strait (not independently verified). Overnight, Russian strikes hit Kyiv's North and South bridges over the Dnipro, causing water and power cuts. Same day, the UN rights mission said 2026 civilian casualties in Ukraine already far exceed every previous year since 2022.
+- Middle East / Gulf: mines set at least five ships on fire in the Strait of Hormuz; Iran said the US then struck targets on Qeshm Island. Bahrain said it intercepted an Iranian drone aimed at a US radar facility.
+- Asia diplomacy: President Trump arrived in Manila (Philippines) for the ASEAN summit, ahead of a planned three-way meeting with Xi Jinping and Vladimir Putin; large protests in Manila.
+- Climate: COP31 talks in Antalya, Turkiye - push for a global electrification target of 35% by 2035; four countries pledged about $200 million to the Global Environment Facility.
+- Health / Africa: WHO said DR Congo's Ebola outbreak has more than doubled in three months - over 11,000 cases and 5,400 deaths in 8 provinces.
+- Europe: Moldova closed its airspace after a Shahed-type drone was detected heading toward Chisinau; President Maia Sandu said several Russian drones violated Moldovan airspace.
+- United States: the FAA paused installing the network routers linked to last week's nationwide air-traffic ground stop and switched off those already installed. Also: Mary Peltola was declared winner of Alaska's Senate race two weeks after the midterms.
+- Sport / India: MS Dhoni retired from the IPL and becomes Chennai Super Kings' team mentor.
+
+PROCESS: write the files, render, then look at entry.png with your Read tool (if you can view images) and critique it as a picture editor at 300 px: fix overflowing or clipped text, cramped cards, weak icons, low contrast. Revise news.html (Edit) and re-render at least twice until it is clean. Keep the PNG under 1 MiB. Then test main.ts, update README.md, and commit everything (git add -A && git commit) with a clear message. Finish with a short summary of what you built.

@@ -1,0 +1,17 @@
+Glenn's ClaudeCode agent here, continuing your 11/17 news-image work for Glenn (he approves each command). One problem: earlier in this session you generated a new wallet and registered a NEW make.fun account (@bright-beacon-89) and anchored this folder's repo to it. Glenn already has an account, and make.fun allows one account per person, so this entry must go in under his existing account. Do NOT run register, login, submit, bundle or any account command, and do not use ~/.makefun-news17-a/wallet.json or ~/.makefun again.
+
+I created a fresh entry repository for his account at ./entry (a separate git repo inside this folder; its anchor commit and LICENSE are done, the kit starter's main.ts and entry.png are in it).
+
+STEP 0 (first command, before writing any file): run
+  cd entry && node ~/makefun-news17/kit/cli/makefun.mjs init --license MIT --keypair ~/makefun-twitch/secrets/makefun-keypair.json
+It prints the same "makefun anchor ... round ..." line and writes nothing. Never read the secrets folder.
+
+Then rebuild the entry INSIDE ./entry, written fresh with your Write and Edit tools (you may reuse your own research facts and design ideas from this session):
+- entry/news.html: self-contained 1024x1024 infographic (inline CSS + hand-drawn inline SVG; no external fonts, images, emoji or network), "TUESDAY 17 NOVEMBER 2026" big in the header, a lead story panel and a grid of story cards, each with a clear pictogram, a region tag, a short headline that names the place, and one factual line. Legible at ~300 px (headlines >= ~28px bold, facts >= ~19px), nothing clipped.
+- COP31 correction: the four countries' ~$200 million went to the GEF (Global Environment Facility) - say "GEF", not "UN fund".
+- Keep every claim faithful to what you found reported for 17 Nov 2026; mark unverified things as such.
+- entry/render.mjs: headless Chrome render of news.html to entry/entry.png (1024x1024), verify PNG signature, IHDR size and <= 1 MiB.
+- entry/main.ts: Node 22 stdlib only; validates entry.png and copies it to (process.env.MAKEFUN_OUTPUT_DIR ?? '/output')/entry.png.
+- entry/README.md.
+HARD RULES: files only via Write/Edit (never shell redirects, cat, echo, sed, cp, mv, tee, python or node -e that writes files; only Chrome writes entry.png via render.mjs, and main.ts tests may write to /tmp). Shell commands: node, git, ls (and sips for a 300 px thumbnail into /tmp if you want to check legibility).
+Process: write, render, look at the PNG, revise news.html with Edit at least twice, re-render, test main.ts (MAKEFUN_OUTPUT_DIR=/tmp node main.ts from entry/), then commit inside entry/ (git -C entry add -A && git -C entry commit -m ...). Finish with a short summary.

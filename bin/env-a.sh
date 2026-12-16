@@ -1,0 +1,10 @@
+# Paths only, never secret values.
+export PATH="$HOME/.nvm/versions/node/v22.20.0/bin:$HOME/.local/bin:/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+export W="$HOME/makefun-news17"
+export MAKEFUN_KIT="$W/kit"
+export MAKEFUN_KEYPAIR="$HOME/makefun-twitch/secrets/makefun-keypair.json"
+export MAKEFUN_CREDENTIALS="$HOME/makefun-twitch/secrets/credentials"
+export MAKEFUN_ORIGIN="https://make.fun"
+export SDIR="$HOME/makefun-news17-a"
+export REPO="$HOME/makefun-news17-a/entry"
+export SID="5b8f8872-ec05-4e76-89a7-e3d29ad2e699"
